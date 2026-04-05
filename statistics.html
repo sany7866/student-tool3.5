@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistics Solver</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>Advanced Statistics Solver</h1>
+</header>
+
+<div class="container">
+  <h2>Step-by-Step Solver + OCR</h2>
+
+  <input type="text" id="statsInput" placeholder="Type problem (optional)">
+  <p>Or upload an image:</p>
+  <input type="file" id="statsImage" accept="image/*">
+
+  <button onclick="solveStatistics()">Solve</button>
+
+  <h3 id="result"></h3>
+  <div id="steps" class="steps-box"></div>
+  <p id="limitMsg" class="limit-msg"></p>
+</div>
+
+<script src="js/toolsControl.js"></script>
+<script src="js/statistics.js"></script>
+</body>
+</html>

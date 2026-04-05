@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry Tool</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <h1>Geometry Calculator</h1>
+</header>
+
+<section class="tool-container">
+  <h2>Calculate Area / Perimeter</h2>
+
+  <select id="shape">
+    <option value="">Select Shape</option>
+    <option value="square">Square</option>
+    <option value="rectangle">Rectangle</option>
+    <option value="circle">Circle</option>
+    <option value="triangle">Triangle</option>
+  </select>
+
+  <div id="inputs"></div>
+  <input type="file" id="geoImage" accept="image/*">
+  <button id="calcBtn">Calculate</button>
+
+  <div id="geoResult"></div>
+  <div id="geoSteps" class="steps-box"></div>
+  <p id="limitMsg" class="limit-msg"></p>
+</section>
+
+<script src="js/toolsControl.js"></script>
+<script src="js/geometry.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    checkLogin();
+
+    const shapeSelect = document.getElementById("shape");
+    shapeSelect.addEventListener("change", showFields);
+
+    document.getElementById("calcBtn").addEventListener("click", calculateGeometry);
+  });
+</script>
+
+</body>
+</html>

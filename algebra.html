@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra Tool</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>Algebra Solver</h1>
+</header>
+
+<section class="tool-container">
+  <h2>Solve Linear Equations</h2>
+  <p class="info-text">Example: 2x + 4 = 10</p>
+
+  <!-- Input -->
+  <input type="text" id="equation" placeholder="Enter equation">
+  <input type="file" id="eqImage" accept="image/*">
+  <button id="solveBtn">Solve</button>
+
+  <!-- Results -->
+  <div id="result"></div>
+  <div id="steps" class="steps-box"></div>
+  <p id="limitMsg" class="limit-msg"></p>
+</section>
+
+<script src="js/toolsControl.js"></script>
+<script src="js/algebra.js"></script>
+<script>
+  // Ensure user is logged in
+  document.addEventListener("DOMContentLoaded", () => {
+    checkLogin();
+
+    document.getElementById("solveBtn").addEventListener("click", solveAlgebra);
+  });
+</script>
+
+</body>
+</html>

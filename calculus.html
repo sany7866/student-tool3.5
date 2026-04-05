@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculus Solver</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <h1>Advanced Calculus Solver</h1>
+</header>
+
+<div class="container">
+  <h2>Derivative Calculator + OCR</h2>
+
+  <label for="calcInput">Enter derivative problem (e.g., d/dx 3x^2 + 2x + 1):</label>
+  <textarea id="calcInput" rows="3" placeholder="Type your problem here"></textarea>
+
+  <p>Or upload an image of your problem:</p>
+  <input type="file" id="calcImage" accept="image/*">
+
+  <button id="solveBtn">Solve</button>
+
+  <h3 id="result"></h3>
+  <div id="steps" class="steps-box"></div>
+  <p id="limitMsg" class="limit-msg"></p>
+</div>
+
+<script src="js/toolsControl.js"></script>
+<script src="js/calculus.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    checkLogin();
+    document.getElementById("solveBtn").addEventListener("click", solveCalculus);
+});
+</script>
+</body>
+</html>

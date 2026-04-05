@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Percentage Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>📊 Percentage Calculator</h1>
+
+  <!-- Select Type -->
+  <select id="type">
+    <option value="">Select Calculation</option>
+    <option value="basic">Find Percentage</option>
+    <option value="increase">Percentage Increase</option>
+    <option value="decrease">Percentage Decrease</option>
+  </select>
+
+  <!-- Inputs -->
+  <div id="inputs"></div>
+
+  <button id="calcBtn">Calculate</button>
+
+  <!-- Result -->
+  <h2 id="result"></h2>
+  <p id="steps"></p>
+</div>
+
+<script src="js/percentage.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("type").addEventListener("change", showPercentageFields);
+  document.getElementById("calcBtn").addEventListener("click", calculatePercentage);
+});
+</script>
+
+</body>
+</html>

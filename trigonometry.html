@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trigonometry Solver</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <h1>Advanced Trigonometry Solver</h1>
+</header>
+
+<div class="container">
+  <h2>Step-by-Step Solver + OCR</h2>
+
+  <label for="trigInput">Type your problem here (optional):</label>
+  <textarea id="trigInput" rows="3" placeholder="Example: sin(30) or cos(60)"></textarea>
+
+  <p>Or upload an image of your problem:</p>
+  <input type="file" id="trigImage" accept="image/*">
+
+  <button id="solveBtn">Solve</button>
+
+  <h3 id="result"></h3>
+  <div id="steps" class="steps-box"></div>
+  <p id="limitMsg" class="limit-msg"></p>
+</div>
+
+<script src="js/toolsControl.js"></script>
+<script src="js/trigonometry.js"></script>
+<script>
+  // Ensure everything initializes after DOM is ready
+  document.addEventListener("DOMContentLoaded", () => {
+    checkLogin(); // make sure user is logged in
+    document.getElementById("solveBtn").addEventListener("click", solveTrigonometry);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Helper Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #nav-links { display: flex; gap: 10px; }
+    #nav-links button { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; }
+    #nav-links .btn-login { background: #4CAF50; color: white; }
+    #nav-links .btn-signup { background: #2196F3; color: white; }
+    #tools-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 30px; }
+    #tools-container button { padding: 12px 18px; font-size: 16px; border-radius: 8px; cursor: pointer; }
+    button.locked { background-color: #ccc; color: #666; cursor: not-allowed; opacity: 0.6; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <h2 class="logo">Student Helper Tool</h2>
+  <div id="nav-links"></div>
+</nav>
+
+<section class="landing">
+  <h1>Welcome to Student Helper Tool</h1>
+  <p>Learn, Solve, Practice – All in One Place</p>
+
+  <div id="tools-container">
+    <button data-tool="algebra" onclick="openTool('algebra')">Algebra</button>
+    <button data-tool="arithmetic" onclick="openTool('arithmetic')">Arithmetic</button>
+    <button data-tool="geometry" onclick="openTool('geometry')">Geometry</button>
+    <button data-tool="trigonometry" onclick="openTool('trigonometry')">Trigonometry</button>
+    <button data-tool="calculus" onclick="openTool('calculus')">Calculus</button>
+    <button data-tool="statistics" onclick="openTool('statistics')">Statistics</button>
+    <button data-tool="percentage" onclick="openTool('percentage')">Percentage</button>
+  </div>
+
+  <p id="limitMsg" style="color:red; margin-top:15px;"></p>
+</section>
+
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+<script>
+  // =====================
+  // INIT PAGE
+  // =====================
+  function initPage() {
+    const nav = document.getElementById("nav-links");
+    const user = getUser();
+
+    if (user) {
+      nav.innerHTML = `<button onclick="logout()">Logout</button>`;
+    } else {
+      nav.innerHTML = `
+        <button class="btn-login" onclick="openTool('login.html')">Login</button>
+        <button class="btn-signup" onclick="openTool('signup.html')">Signup</button>
+      `;
+    }
+
+    updateToolUI();
+  }
+
+  window.onload = initPage;
+</script>
+
+</body>
+</html>

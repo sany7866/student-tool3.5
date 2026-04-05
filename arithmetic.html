@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arithmetic Tool</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <h1>Arithmetic Solver</h1>
+</header>
+
+<section class="tool-container">
+  <h2>Calculate Expressions</h2>
+  <p class="info-text">Example: 12 + 5 * 2</p>
+
+  <input type="text" id="arithInput" placeholder="Enter expression">
+  <input type="file" id="arithImage" accept="image/*">
+  <button id="solveBtn">Solve</button>
+
+  <div id="arithResult"></div>
+  <div id="arithSteps" class="steps-box"></div>
+  <p id="limitMsg" class="limit-msg"></p>
+</section>
+
+<script src="js/toolsControl.js"></script>
+<script src="js/arithmetic.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  checkLogin();
+  document.getElementById("solveBtn").addEventListener("click", solveArithmetic);
+});
+</script>
+
+</body>
+</html>

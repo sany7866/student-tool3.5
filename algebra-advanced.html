@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Algebra</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>📘 Advanced Algebra Solver</h1>
+
+  <select id="type" onchange="showAlgebraFields()">
+    <option value="">Select Type</option>
+    <option value="linear">Solve Linear Equation</option>
+    <option value="quadratic">Solve Quadratic Equation</option>
+  </select>
+
+  <div id="inputs"></div>
+
+  <button onclick="solveAlgebra()">Solve</button>
+
+  <h2 id="result"></h2>
+</div>
+
+<script src="js/algebra-advanced.js"></script>
+</body>
+</html>

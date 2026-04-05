@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Student Helper Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .tools { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+    .tools button { padding: 12px 18px; font-size: 16px; border-radius: 8px; cursor: pointer; }
+    button.locked { background-color: #ccc; color: #666; cursor: not-allowed; opacity: 0.6; }
+    #upgradeBtn { margin-top: 20px; padding: 12px 20px; font-size: 16px; background: #ff9800; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <h2 class="logo">Student Helper Tool</h2>
+  <div id="nav-links"></div>
+</nav>
+
+<section class="dashboard">
+  <h1 id="welcomeMsg">Welcome</h1>
+  <p>Choose a tool below:</p>
+
+  <div class="tools">
+    <button data-tool="algebra" onclick="openTool('algebra')">Algebra</button>
+    <button data-tool="arithmetic" onclick="openTool('arithmetic')">Arithmetic</button>
+    <button data-tool="geometry" onclick="openTool('geometry')">Geometry</button>
+    <button data-tool="trigonometry" onclick="openTool('trigonometry')">Trigonometry</button>
+    <button data-tool="calculus" onclick="openTool('calculus')">Calculus</button>
+    <button data-tool="statistics" onclick="openTool('statistics')">Statistics</button>
+    <button data-tool="percentage" onclick="openTool('percentage')">Percentage</button>
+  </div>
+
+  <button id="upgradeBtn" onclick="upgradePro()">Upgrade to Pro 🚀</button>
+
+  <p id="limitMsg" style="color:red; margin-top:15px;"></p>
+</section>
+
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+<script>
+  // =====================
+  // INIT DASHBOARD
+  // =====================
+  document.addEventListener("DOMContentLoaded", () => {
+    const user = getUser();
+
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    document.getElementById("welcomeMsg").innerText = "Welcome, " + user.name + " 👋";
+
+    const nav = document.getElementById("nav-links");
+    nav.innerHTML = `<button onclick="logout()">Logout</button>`;
+
+    updateToolUI();
+  });
+
+  // =====================
+  // LOGOUT
+  // =====================
+  function logout() {
+    localStorage.removeItem('user');
+    window.location.href = 'login.html';
+  }
+</script>
+
+</body>
+</html>
